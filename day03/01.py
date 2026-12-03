@@ -15,19 +15,14 @@ for row in range(len(data)):
     for column in range(len(c_row)):
         c_col = data[row][column]
         # If tree found
-        dist_1 = 0
-        dist_2 = 0
-        dist_3 = 0
+        dist = 0
         if c_col == '#':
             for x in range(column + 1, len(c_row)):
                 if data[row][x] == '#':
-                    dist_1 = x - column
-                    for y in range(row + 1, len(data)):
-                        dist_2 = y - row
-                        if data[y][x] == '#' and dist_1 == dist_2:
-                            for z in range(row + 1, len(data)):
-                                dist_3 = z - row
-                                if data[z][column] == '#' and dist_3 == dist_1:
-                                    count += 1
-
+                    dist = x - column
+                    new_r = row + dist
+                    new_c = column + dist
+                    if new_r < len(data) and new_c < len(c_row):
+                        if data[new_r][column] == '#' and data[new_r][x] == '#':
+                            count += 1
 print(count)
