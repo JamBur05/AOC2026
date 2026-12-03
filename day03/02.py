@@ -9,44 +9,27 @@ with open("input.txt") as file:
         data.append(line)
 
 count = 0
+trees = []
 
-# for row in range(len(data)):
-#     c_row = data[row]
-#     for column in range(len(c_row)):
-#         c_col = data[row][column]
-#         # If tree found
-#         dist_1 = 0
-#         dist_2 = 0
-#         dist_3 = 0
-#         if c_col == '#':
-#             for x in range(column + 1, len(c_row)):
-#                 if data[row][x] == '#':
-#                     dist_1 = x - column
-#                     for y in range(row + 1, len(data)):
-#                         dist_2 = y - row
-#                         if data[y][x] == '#' and dist_1 == dist_2:
-#                             for z in range(row + 1, len(data)):
-#                                 dist_3 = z - row
-#                                 if data[z][column] == '#' and dist_3 == dist_1:
-#                                     count += 1
-
+# Add all trees to list
 for row in range(len(data)):
     c_row = data[row]
     for column in range(len(c_row)):
-        c_col = data[row][column]
-        # If tree found
-        dist = 0
-        dist_2 = 0
-        dist_3 = 0
-        if c_col == '#':
-            for x in range(column + 1, len(c_row)):
-                if data[row][x] == '#':
-                    dist = x - column
-                    new_r = row + dist
-                    new_c = column + dist
-                    if new_r < len(data) and new_c < len(c_row):
-                        if data[new_r][new_c] == '#' and data[new_r][x] == '#':
-                            count += 1
-print(count)
+        cur = data[row][column]
+        if cur == '#':
+            trees.append((row, column))
 
-# 387
+tree_set = set(trees)
+
+for i in range(len(trees)):
+    for y in range(i + 1, len(trees)):
+        dr = trees[i][0] - trees[y][0]
+        dc = trees[i][1] - trees[y][1]
+
+        nc1 = (trees[i][0] + dc, trees[i][1] - dr)
+        nc2 = (trees[y][0] + dc, trees[y][1] - dr)
+
+        if nc1 in tree_set and nc2 in tree_set:
+            count += 1
+
+print(count//2)
