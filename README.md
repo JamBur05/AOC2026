@@ -4,7 +4,7 @@
 | ----------------- | ------------------ | ------------------ |
 | [Day 1](./day01/) | :white_check_mark: | :white_check_mark: |
 | [Day 2](./day02/) | :white_check_mark: | :white_check_mark: |
-| Day 3             | :x:                | :x:                |
+| [Day 3](./day03/) | :white_check_mark: | :white_check_mark: |
 | Day 4             | :x:                | :x:                |
 | Day 5             | :x:                | :x:                |
 | Day 6             | :x:                | :x:                |
